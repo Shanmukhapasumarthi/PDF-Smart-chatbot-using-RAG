@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>RAG Research Assistant</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>RAG Research Assistant</h1>
+
+    <input type="text" id="query" placeholder="Ask something about the documents...">
+
+    <button onclick="askQuestion()">Search</button>
+
+    <div id="answer"></div>
+
+</div>
+
+<script>
+
+function askQuestion(){
+
+    let query = document.getElementById("query").value;
+
+    fetch("/ask",{
+        method:"POST",
+        headers:{
+            "Content-Type":"application/x-www-form-urlencoded"
+        },
+        body:"query="+query
+    })
+    .then(response => response.json())
+    .then(data => {
+
+        document.getElementById("answer").innerHTML =
+        "<h3>Answer:</h3>" + data.answer;
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
